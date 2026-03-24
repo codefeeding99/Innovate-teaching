@@ -1,0 +1,21 @@
+package com.csm.registration.controller;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.csm.registration.model.User;
+import com.csm.registration.repository.UserRepository;
+
+
+
+@RestController
+@RequestMapping("/api/registration")
+public class UserController {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @PostMapping
+    public User registerUser(@RequestBody User user) {
+        return userRepository.save(user);
+    }
+}
